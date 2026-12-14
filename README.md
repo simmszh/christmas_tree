@@ -1,13 +1,19 @@
 # 圣诞粒子树 · 3D Interactive Particle Christmas Tree
 
-用 Python 程序化生成一棵由 **15,518 颗粒子**组成的 3D 圣诞树，并输出一个可离线运行的单文件 HTML。  
-拖拽旋转、滚轮缩放、点击许愿，还有落雪、极光/玫瑰/冰蓝三套灯光色系与电影感 Bloom 辉光。
+本项目包含两种零第三方依赖的 3D 粒子圣诞树实现方式：
 
-![场景预览](preview.png)
+1. **Web 实现（Three.js / WebGL）**：用 Python 程序化生成 **15,518 颗粒子**并输出可离线运行的单文件 HTML，带电影感 Bloom 辉光与丰富交互。
+2. **Python 原生桌面实现（Tkinter 加法光晕渲染）**：纯 Python 标准库实时逐像素加法混光渲染，无需浏览器与任何第三方依赖，直接弹出 3D 粒子桌面窗口。
+
+---
+
+## 一、Web 实现方式（原版）
+
+![Web 场景预览](preview.png)
 
 > 上图是真实 WebGL 场景的无头渲染截帧（不含 HTML 界面）；界面与交互在浏览器中体验。
 
-## 快速开始
+### 快速开始（Web）
 
 只需要 **Python 3.9+**，无第三方依赖：
 
@@ -58,17 +64,44 @@ python christmas_tree.py --particles 18000 --seed 42
 ## 文件结构
 
 ```text
-christmas_tree.py     粒子生成、HTML 组装与启动入口
+christmas_tree.py     Web 版粒子生成、HTML 组装与启动入口
 web/
-  template.html       页面骨架
-  style.css           界面样式
-  scene.js            Three.js 场景、着色器与交互
+  template.html       Web 版页面骨架
+  style.css           Web 版界面样式
+  scene.js            Web 版 Three.js 场景、着色器与交互
 vendor/               Three.js r128 及官方示例（MIT）
 christmas_tree.html   生成后的单文件成品（可直接打开）
-preview.png           实际 WebGL 渲染截帧
+preview.png           Web 版实际 WebGL 渲染截帧
+
+python/               Python 原生桌面版实现（纯标准库，无第三方依赖）
+  main.py             Tkinter 窗口、加法 RGB 光晕帧缓冲渲染与交互入口
+  particles.py        3D 圆锥粒子、等弧长流光螺旋、星尘与烟花系统
+  themes.py           4 套桌面版精选主题配色
+  preview.png         Python 原生桌面版渲染预览
+  README.md           Python 版详细说明
 ```
 
-`web/` 与 `vendor/` 只在重新生成时需要；`christmas_tree.html` 已经把 CSS、JavaScript、Three.js 和全部粒子数据内联，方便单独分享。
+`web/` 与 `vendor/` 只在重新生成 HTML 时需要；`christmas_tree.html` 已经把 CSS、JavaScript、Three.js 和全部粒子数据内联，方便单独分享。
+
+---
+
+## 二、Python 原生桌面实现（新增）
+
+![Python 版预览](python/preview.png)
+
+纯 Python 标准库（`tkinter` + `math`）实现的 **RGB 真实加法光晕渲染** 3D 粒子圣诞树：
+- **3,100+ 翡翠星光粒子树冠** + **110 颗宝石微光彩灯**
+- **6.5 圈等弧长连续金色流光螺旋**与星尘尾迹
+- **160 组柔和叠加的雾面翡翠底座光环** + **高光五角星径向辉光**
+- 支持 **3D 拖拽旋转**、**滚轮缩放**、**点击/空格绽放 3D 烟花**、**`1`~`4` 切换 4 套配色主题**（翡翠星光 / 极光冰蓝 / 香槟粉金 / 星际紫霓）、**`H` 隐藏提示**、**`F` 全屏**
+
+### 快速开始（Python 桌面版）
+
+```bash
+python python/main.py
+```
+
+详细快捷键与说明见 [python/README.md](python/README.md)。
 
 ## 想自己改
 
